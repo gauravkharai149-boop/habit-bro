@@ -1,17 +1,17 @@
 const mongoose = require("mongoose");
-const { MONGODB_URI, NODE_ENV } = require("./env");
 
 const connectDB = async () => {
   try {
-    mongoose.set("strictQuery", true);
+    if (!process.env.MONGODB_URI) {
+      console.error("❌ MONGODB_URI is not defined");
+      process.exit(1);
+    }
 
-    await mongoose.connect(MONGODB_URI, {
-      autoIndex: NODE_ENV !== "production"
-    });
+    await mongoose.connect(process.env.MONGODB_URI);
 
-    console.log("MongoDB connected");
+    console.log("✅ MongoDB Connected Successfully");
   } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
+    console.error("❌ MongoDB Connection Failed:", error.message);
     process.exit(1);
   }
 };
